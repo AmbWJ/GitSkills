@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitSkills"
+  short_description: "Standardize Git-first workflows for AI-assisted development"
+  default_prompt: "Use $gitskills to manage this coding task with a Git-first workflow."
