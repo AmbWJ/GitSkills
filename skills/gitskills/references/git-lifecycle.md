@@ -49,7 +49,9 @@ gitskills_confirmation:
 
 ## Normal Commit
 
-Ask for a `commit` confirmation after a coherent change unit is complete and verified.
+Ask for a `commit` confirmation after a coherent change unit is complete and verified. Before asking, inspect the staged diff with `git diff --staged`; if nothing is staged yet, inspect `git diff` and `git status --short` to identify the intended files.
+
+Generate one proposed commit message from the actual change. Load `conventional-commits.md` for the message rules.
 
 Commit messages should be short, English, and conventional-style:
 
@@ -57,6 +59,8 @@ Commit messages should be short, English, and conventional-style:
 - `fix: protect dirty working tree`
 - `docs: explain gitskills installation`
 - `chore: establish baseline`
+
+Include `proposed_commit_message` in the confirmation payload so the user can approve or adjust it before execution.
 
 Do not commit unrelated files. If generated or cache files appear, leave them out unless they are part of the task.
 

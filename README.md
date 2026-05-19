@@ -4,9 +4,19 @@ GitSkills is an open workflow skill for Git-first AI-assisted development.
 
 GitSkills 是一套面向 AI 编程协作的 Git 优先工作流规范。它帮助 Codex、其他 coding agents 和人类开发者在开发、修复、重构、多 agent 并行时保持清晰的版本边界、确认点和可回滚历史。
 
-## Why
+## The Problem
 
-AI agents can edit code quickly, but they often skip the collaboration hygiene that makes software work safe: initializing repositories, protecting existing user changes, creating isolated branches, committing verified units, and asking before merging or deleting history.
+AI coding agents can edit code quickly, but most of them treat Git as something the user asks for later. They wait until you say "commit this" instead of actively noticing that a coherent change is complete, suggesting a commit, creating an isolated branch or worktree, and pushing reviewed work to a remote.
+
+That passive Git behavior creates real failure modes:
+
+- Temporary edits pile up and are easy to lose.
+- Users forget to commit verified units while the context is still fresh.
+- Bug fixes get mixed with unrelated local changes.
+- Local development and version control stay split across chat, terminal, and source-control panels.
+- Teams lose the chance to make AI-assisted work auditable through branches, commits, pull requests, and releases.
+
+## Why GitSkills
 
 GitSkills turns those habits into reusable agent instructions:
 
@@ -14,11 +24,16 @@ GitSkills turns those habits into reusable agent instructions:
 - Initialize a repository when needed and request a baseline commit.
 - Treat existing uncommitted changes as user-owned until proven otherwise.
 - Use Git worktrees for bug fixes, larger changes, and multi-agent parallel work.
+- Generate a conventional commit message from the actual diff before every commit request.
 - Ask for explicit approval before commits, merges, cleanup, or other high-risk Git actions.
+
+Conventional-commit helpers can generate a good message from `git diff`. GitSkills includes that ability, but treats it as one step in a larger Git-first workflow: detect the right moment to commit, protect user changes, isolate risky work, prepare remote collaboration, and only then ask for approval with a proposed commit message.
 
 ## 理念
 
 Git 不只是代码存档工具，它也是多人协作、多线程开发和多 agent 并行工作的安全边界。GitSkills 的目标不是让小白先学完所有 Git 命令，而是让 AI 在开发过程中主动承担 Git 流程设计，把关键操作变成可确认、可审计、可回滚的步骤。
+
+核心痛点是：Copilot Agent 等工具通常对 Git 被动响应，等用户说“提交”才动；它们不会主动检测变更、提醒提交、建议分支、创建 worktree 或推送到远程。这会造成临时改动丢失、忘记遵循团队规范，以及在 AI 对话、本地终端和源码控制面板之间频繁切换的体验断层。
 
 第一版不实现真实 UI button，而是定义稳定的确认语义，并用醒目的文字框模拟 button 的视觉强调。未来 IDE、Codex 插件或其他 agent 宿主可以把这些确认点映射为按钮，例如 Commit、Merge、Cleanup。
 
@@ -31,6 +46,7 @@ skills/
     agents/openai.yaml
     references/
       confirmation-protocol.md
+      conventional-commits.md
       github-remote-flow.md
       git-lifecycle.md
       worktree-flow.md
@@ -88,6 +104,7 @@ gitskills_confirmation:
   commands:
     - "git add README.md skills/gitskills/SKILL.md"
     - "git commit -m \"docs: add gitskills workflow\""
+  proposed_commit_message: "docs: add gitskills workflow"
   affected_files:
     - "README.md"
     - "skills/gitskills/SKILL.md"

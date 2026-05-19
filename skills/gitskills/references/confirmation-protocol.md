@@ -26,6 +26,7 @@ gitskills_confirmation:
   reason: "<why this Git action is needed>"
   commands:
     - "<exact command>"
+  proposed_commit_message: "<required for commit and baseline-commit actions>"
   affected_files:
     - "<file or summary>"
   verification:
@@ -37,6 +38,8 @@ gitskills_confirmation:
 ```
 
 Use exact commands whenever possible. If a command depends on the user's choice, write the placeholder clearly, such as `<target-branch>`.
+
+For `commit` and `baseline-commit`, include `proposed_commit_message`. The message must match the command that will be executed.
 
 ## Actions
 

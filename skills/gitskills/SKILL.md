@@ -7,7 +7,7 @@ description: Standardize Git-first and GitHub-aware workflows for AI-assisted so
 
 ## Overview
 
-Use Git as the coordination layer for AI-assisted development. Protect existing user work, isolate risky changes, commit only verified units, and ask before Git actions that create history, merge work, delete branches, or clean up worktrees.
+Use Git as the coordination layer for AI-assisted development. Protect existing user work, isolate risky changes, generate conventional commit messages from the actual diff, commit only verified units, and ask before Git actions that create history, merge work, delete branches, or clean up worktrees.
 
 ## Core Rules
 
@@ -16,6 +16,8 @@ Use Git as the coordination layer for AI-assisted development. Protect existing 
 - Treat uncommitted changes as user-owned unless this turn created them. Do not overwrite, delete, stash, reset, or reformat them without explicit approval.
 - Use a Git worktree for bug reports, larger changes, risky edits, experiments, or parallel agent work.
 - Commit only after a coherent change unit is complete and relevant verification has run or the lack of verification is clearly reported.
+- Before requesting a commit, inspect the diff and propose a concise conventional commit message that describes the change actually being committed.
+- If an `origin` remote exists, proactively check whether the branch is ahead after commit and request or execute an approved `push` instead of leaving local commits unsynchronized.
 - Ask for explicit confirmation before baseline commits, normal commits, worktree creation for invasive changes, merges, cleanup, history rewriting, branch deletion, or destructive commands.
 - Prefer concise English conventional-style commit messages, such as `fix: handle missing repository state`.
 
@@ -51,6 +53,7 @@ Load `references/confirmation-protocol.md` before presenting a confirmation poin
 ## When to Load References
 
 - Load `references/git-lifecycle.md` for repository initialization, dirty working trees, baseline commits, normal commits, rollback, or recovery.
+- Load `references/conventional-commits.md` before proposing commit messages or commit confirmation points.
 - Load `references/worktree-flow.md` for bug reports, larger changes, experiments, parallel agents, merge planning, or cleanup.
 - Load `references/github-remote-flow.md` for GitHub remotes, `gh` CLI setup, issues, branch pushes, pull requests, checks, reviews, releases, or remote cleanup.
 - Load `references/confirmation-protocol.md` before requesting approval for any high-risk Git action.
