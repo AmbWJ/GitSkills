@@ -31,6 +31,7 @@ skills/
     agents/openai.yaml
     references/
       confirmation-protocol.md
+      github-remote-flow.md
       git-lifecycle.md
       worktree-flow.md
 ```
@@ -58,6 +59,17 @@ Recommended instruction:
 ```text
 Follow the GitSkills workflow in skills/gitskills/SKILL.md. Protect existing user changes, use worktrees for risky or parallel work, and ask for explicit approval before commit, merge, or cleanup actions.
 ```
+
+## GitHub Dependency
+
+GitSkills v2 adds a GitHub remote workflow. Install GitHub CLI when the agent needs to create repositories, push branches, open pull requests, inspect checks, or publish releases:
+
+```powershell
+winget install --id GitHub.cli -e --accept-package-agreements --accept-source-agreements
+gh auth login
+```
+
+After authentication, agents should prefer pull requests over direct merges to protected branches.
 
 ## Confirmation Point Example
 

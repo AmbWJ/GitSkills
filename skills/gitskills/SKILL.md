@@ -1,6 +1,6 @@
 ---
 name: gitskills
-description: Standardize Git-first workflows for AI-assisted software development. Use when Codex or another coding agent is asked to create, modify, fix, refactor, review, test, commit, merge, roll back, or coordinate code changes, especially when the repository may need initialization, user changes must be protected, worktrees should isolate risky or parallel work, or explicit approval is required before Git actions.
+description: Standardize Git-first and GitHub-aware workflows for AI-assisted software development. Use when Codex or another coding agent is asked to create, modify, fix, refactor, review, test, commit, push, open pull requests, merge, release, roll back, or coordinate code changes, especially when the repository may need initialization, user changes must be protected, worktrees should isolate risky or parallel work, GitHub remotes or PRs should coordinate review, or explicit approval is required before Git actions.
 ---
 
 # GitSkills
@@ -40,8 +40,11 @@ Required actions:
 - `baseline-commit`
 - `commit`
 - `worktree`
+- `push`
+- `pull-request`
 - `merge`
 - `cleanup`
+- `release`
 
 Load `references/confirmation-protocol.md` before presenting a confirmation point.
 
@@ -49,6 +52,7 @@ Load `references/confirmation-protocol.md` before presenting a confirmation poin
 
 - Load `references/git-lifecycle.md` for repository initialization, dirty working trees, baseline commits, normal commits, rollback, or recovery.
 - Load `references/worktree-flow.md` for bug reports, larger changes, experiments, parallel agents, merge planning, or cleanup.
+- Load `references/github-remote-flow.md` for GitHub remotes, `gh` CLI setup, issues, branch pushes, pull requests, checks, reviews, releases, or remote cleanup.
 - Load `references/confirmation-protocol.md` before requesting approval for any high-risk Git action.
 
 ## Safety Boundaries

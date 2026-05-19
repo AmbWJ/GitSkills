@@ -22,7 +22,7 @@ Then include the structured payload:
 
 ```yaml
 gitskills_confirmation:
-  action: "<init|baseline-commit|commit|worktree|merge|cleanup>"
+  action: "<init|baseline-commit|commit|worktree|push|pull-request|merge|cleanup|release>"
   reason: "<why this Git action is needed>"
   commands:
     - "<exact command>"
@@ -44,8 +44,11 @@ Use exact commands whenever possible. If a command depends on the user's choice,
 - `baseline-commit`: Capture existing files before AI-assisted edits.
 - `commit`: Commit a verified change unit.
 - `worktree`: Create an isolated worktree or branch for risky or parallel work.
+- `push`: Push a local branch or tags to a remote.
+- `pull-request`: Create, update, or mark a pull request ready for review.
 - `merge`: Merge an isolated branch back into the target branch.
 - `cleanup`: Remove worktrees, delete branches, prune metadata, or discard temporary state.
+- `release`: Create tags, release notes, or GitHub Releases.
 
 ## Approval Rules
 
